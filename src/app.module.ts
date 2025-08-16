@@ -3,6 +3,8 @@ import { ConfigModule } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { CarModule } from './car/car.module';
 import { CarEntity } from './car/entities/car.entity';
+import { UserModule } from './user/user.module';
+import { UserEntity } from './user/entities/user.entity';
 
 @Module({
   imports: [
@@ -19,9 +21,10 @@ import { CarEntity } from './car/entities/car.entity';
       database: process.env.PG_DB,
       synchronize: true,
       autoLoadEntities: true,
-      entities: [CarEntity]
+      entities: [CarEntity, UserEntity]
     }),
-    CarModule
+    CarModule,
+    UserModule
   ],
 })
 export class AppModule {}
