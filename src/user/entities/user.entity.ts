@@ -3,8 +3,8 @@ import { Gender } from "../enum/enum";
 
 @Entity('user')
 export class UserEntity {
-    @PrimaryGeneratedColumn()
-    id: number;
+    @PrimaryGeneratedColumn('uuid')
+    id: string;
 
     @Column({type: 'varchar', name: "full_name"})
     fullName: string;
