@@ -29,7 +29,7 @@ export class UserService {
     }
   }
 
-  async findOne(id: number) {
+  async findOne(id: string) {
     try {
       const user = await this.UserRepo.findOne({where: {id}});
       if(!user) {
@@ -41,7 +41,7 @@ export class UserService {
     }
   }
 
-  async update(id: number, updateUserDto: UpdateUserDto) {
+  async update(id: string, updateUserDto: UpdateUserDto) {
     try {
       const user = await this.UserRepo.findOne({where: {id}});
       if(!user) {
@@ -55,7 +55,7 @@ export class UserService {
     }
   }
 
-  async remove(id: number) {
+  async remove(id: string) {
     try {
       const user = await this.UserRepo.findOne({where: {id}});
       if(!user) {
